@@ -1,0 +1,114 @@
+{% extends "crud/base.html" %}
+{% block content1 %}
+
+
+
+
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">First Name</th>
+            <th scope="col">Last Name</th>
+            <th scope="col">Email ID</th>
+            <th scope="col">Phone No</th>
+            <th scope="col">Branch</th>
+            <th scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        {% for st in student%}
+        <tr>
+            <th scope="row">{{st.id}}</th>
+            <td>{{st.fname}}</td>
+            <td>{{st.lname}}</td>
+            <td>{{st.email}}</td>
+            <td>{{st.phone}}</td>
+            <td>{{st.branch}}</td>
+            <td>
+
+                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal"
+                    data-bs-target="#viewModal{{st.id}}">
+                    <i class="fa-solid fa-circle-info"></i>View</button>
+
+                <!-- Modal -->
+                <div class="modal fade" id="viewModal{{st.id}}" tabindex="-1" aria-labelledby="ViewModalLabel{{st.id}}"
+                    aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title fs-5" id="ViewModalLabel{{st.id}}">Student :
+                                    {{st.fname}} {{st.lname}}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+
+                                <ul>
+                                    <li><strong>Student ID: {{st.id}}</strong></li>
+                                    <li><strong>Student First Name: {{st.fname}}</strong></li>
+                                    <li><strong>Student Last Name: {{st.lname}}</strong></li>
+                                    <li><strong>Student Email ID: {{st.email}}</strong></li>
+                                    <li><strong>Student Phonr No: {{st.phone}}</strong></li>
+                                    <li><strong>Student Last Branch: {{st.branch}}</strong></li>
+                                </ul>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <!-- update buttonn -->
+                <a href="{% url 'update' st.id %}" class="btn btn-warning btn-sm"><i
+                        class="fa-solid fa-pen-to-square"></i>Update</a>
+
+
+
+
+
+
+                <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal"
+                    data-bs-target="#deleteModal{{st.id}}"><i class="fa-solid fa-trash"></i>Delete</button>
+
+
+                <!-- Modal for delete button-->
+                <div class="modal fade" id="deleteModal{{st.id}}" tabindex="-1"
+                    aria-labelledby="deleteModalLabel{{st.id}}" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h1 class="modal-title fs-5" id="deleteModalLabel{{st.id}}">Confirmation of Delete</h1>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Are you sure you want to delete the student</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">No</button>
+                                <form action="{% url 'delete' st.id %}" method="post" class="d-inline">
+                                    {% csrf_token %}
+                                    <input type="submit" value="Yes" class="btn btn-primary">
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+</table>
+
+{% endblock content1 %}

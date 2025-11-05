@@ -1,0 +1,43 @@
+{% extends "crud/base.html" %}
+
+
+{% block content1 %}
+
+<div class="row">
+    <div class="col-6 offset-3">
+        <div class="card text-black" style="border-radius: 25px;">
+            <div class="card-body px-md-5 pb-md-5">
+                <p class="text-center h3 fw-bold mb-2 mx-1 mt-0">Login</p>
+
+
+                <form action="" method="post" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}
+                    {{field.label_tag}}
+                    {{field}}
+                    <div>
+                        {% for error in field.errors %}
+                        <small class="text-warning">{{error|striptags}}</small>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+
+                    <input type="submit" value="login" class="btn btn-primary mt-2">
+
+
+                    {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                    <p class="alert alert-danger my-3">{{error}}</p>
+                    {% endfor %}
+                    {% endif %}
+                    <p class="text-center text-muted mt-2 mb-0">New to Student Management? <a href="{% url 'signup' %}"
+                            class="fx-bold text-body"><u>SignUp here</u></a></p>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock content1 %}

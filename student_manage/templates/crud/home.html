@@ -1,0 +1,35 @@
+{% extends "crud/base.html" %}
+
+
+{% block content1 %}
+
+
+
+
+<div class="row m-4">
+    <div class="col-10 m-4">
+        <div class="row">
+            {% if messages %}
+            {% for message in messages %}
+            <span {% if message.tags %} class="alert alert-{{message.tags}} mb-5" {% endif %}>{{message}}</span>
+            {% endfor %}
+            {% endif %}
+        </div>
+
+        <h3>Welcome to Student Management System</h3>
+        <h5>Core Features: </h5>
+
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Impedit
+        consectetur dolor hic distinctio enim neque modi vero in atque, autem
+        dolorem ullam, dignissimos sunt non ipsa aperiam magnam? Rerum, a.
+
+        consectetur dolor hic distinctio enim neque modi vero in atque, autem
+        dolorem ullam, dignissimos sunt non ipsa aperiam magnam? Rerum, a.
+
+    </div>
+</div>
+
+
+
+
+{% endblock content1 %}
