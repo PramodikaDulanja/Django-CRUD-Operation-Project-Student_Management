@@ -3,7 +3,8 @@ This is a Student Management System developed using the Django framework. The co
 
 1)The home page serves as the entry point and typically acts as a landing page or a simplified dashboard. In your setup, this page is linked to your home view function.
 
-<img width="1916" height="970" alt="Screenshot 2025-11-05 115730" src="https://github.com/user-attachments/assets/ecedb112-b019-44c0-b425-fd4717a1bb55" />
+<img width="1912" height="925" alt="Screenshot 2025-11-05 115804" src="https://github.com/user-attachments/assets/787e9667-fb14-453c-a2a7-f1bdd1a091cd" />
+
 
 2)
 
