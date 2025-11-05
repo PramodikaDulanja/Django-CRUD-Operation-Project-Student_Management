@@ -1,4 +1,4 @@
-# Student-management-system-New
+# Django-CRUD-Operation-Project-Student_Management
 This is a Student Management System developed using the Django framework. The core functionality is to perform CRUD (Create, Read, Update, Delete) operations on student records. Crucially, the system requires users to sign up and log in to access and manage the student data, ensuring data security and integrity.
 
 1)The home page serves as the entry point and typically acts as a landing page or a simplified dashboard. In your setup, this page is linked to your home view function.
